@@ -173,7 +173,7 @@ def load_config() -> Config:
         raise RuntimeError(
             "Missing Anthropic credentials: set either ANTHROPIC_API_KEY (for "
             "the official endpoint) or ANTHROPIC_AUTH_TOKEN (for a proxy like "
-            "yunwu.ai / OpenRouter) in .env — or use the tray Settings dialog."
+            "OpenRouter or a Cloudflare AI Gateway) in .env — or use the tray Settings dialog."
         )
     anthropic_key_field = api_key_raw or auth_token_raw
 

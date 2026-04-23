@@ -1,12 +1,31 @@
+<div align="center">
+
 # Dayli
 
-**English** · [中文](README.zh.md)
+<img src="assets/pet/cat_idle.gif" alt="cat" width="108" />
+<img src="assets/pet/dog_idle.gif" alt="dog" width="108" />
+<img src="assets/pet/bear_idle.gif" alt="bear" width="108" />
 
-A Windows desktop pet. Auto-starts at login, lives in a frameless always-on-top transparent window. At a configured time each day (default 08:00) it speaks a short TL;DR bubble — "here's what you did yesterday + what to do today" — and writes the full report to disk. Click to pat, double-click to open a chat window and ask follow-up questions.
+**Your desktop pet that reads your day back to you.**
 
-- **Outputs**: local `logs/YYYY-MM-DD.md` + Notion journal page + TL;DR bubble. Email is opt-in.
-- **Data sources (8)**: GitHub · Zotero · Notion unfinished tasks · Notion recent edits · today's calendar · Claude Code local transcripts · ChatGPT manual export · claude.ai manual export.
-- **Report scope**: recap **yesterday**, plan **today** (switched from "plan tomorrow" on 2026-04-22).
+[![English](https://img.shields.io/badge/lang-English-blue.svg)](README.md)
+[![中文](https://img.shields.io/badge/lang-中文-red.svg)](README.zh.md)
+![Python](https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4.svg?logo=windows&logoColor=white)
+![Claude Agent SDK](https://img.shields.io/badge/built%20on-Claude%20Agent%20SDK-D97757.svg)
+
+</div>
+
+---
+
+A Windows desktop pet that auto-starts at login and lives in a frameless always-on-top transparent window. At a configured time each day (default 08:00) it speaks a short TL;DR bubble — *"here's what you did yesterday + what to do today"* — and writes the full report to disk. Click to pat, double-click to open a chat window and ask follow-up questions.
+
+| | |
+|---|---|
+| **Outputs** | Local `logs/YYYY-MM-DD.md` · Notion journal page · TL;DR bubble. Email is opt-in. |
+| **Data sources** | GitHub · Zotero · Notion unfinished tasks · Notion recent edits · today's calendar · Claude Code local transcripts · ChatGPT manual export · claude.ai manual export. |
+| **Report scope** | Recap **yesterday**, plan **today**. |
+| **Languages** | UI, prompts, and generated report all switch on `PET_LANGUAGE=zh\|en`. |
 
 ---
 
@@ -37,7 +56,7 @@ Copy `.env.example` to `.env` and fill in:
 | Variable | Where to get it |
 |---|---|
 | `ANTHROPIC_API_KEY` | <https://console.anthropic.com/settings/keys> (or use a proxy — see next row) |
-| `ANTHROPIC_BASE_URL` + `ANTHROPIC_AUTH_TOKEN` | Optional. Point at a proxy / OpenRouter / self-hosted gateway. **Host root only** (e.g. `https://yunwu.ai`), no trailing `/v1` — the CLI appends `/v1/messages` itself; a trailing `/v1` yields 404s that surface as bogus "model not found" errors. |
+| `ANTHROPIC_BASE_URL` + `ANTHROPIC_AUTH_TOKEN` | Optional. Point at a proxy / OpenRouter / self-hosted gateway. **Host root only** (e.g. `https://openrouter.ai/api`), no trailing `/v1` — the CLI appends `/v1/messages` itself; a trailing `/v1` yields 404s that surface as bogus "model not found" errors. |
 | `GITHUB_TOKEN` | <https://github.com/settings/tokens> → classic, scopes: `repo`, `read:user` |
 | `ZOTERO_USER_ID` + `ZOTERO_API_KEY` | <https://www.zotero.org/settings/keys> |
 | `NOTION_TOKEN` | <https://www.notion.so/profile/integrations>, create an internal integration |

@@ -1,12 +1,31 @@
+<div align="center">
+
 # Dayli
 
-[English](README.md) · **中文**
+<img src="assets/pet/cat_idle.gif" alt="猫" width="108" />
+<img src="assets/pet/dog_idle.gif" alt="狗" width="108" />
+<img src="assets/pet/bear_idle.gif" alt="熊" width="108" />
 
-Windows 桌面宠物。开机自启动，坐在透明无边框窗口里始终置顶；每天到点（默认 08:00）在气泡里说一句"你昨天做了什么 + 今天要做什么"，点一下摸摸它，双击打开对话窗继续聊。
+**坐在你桌面上的小助手，每天早上帮你回顾昨天、规划今天。**
 
-- **输出**：本地 `logs\YYYY-MM-DD.md` + Notion 日志库 + 气泡 TL;DR。邮件默认关闭。
-- **数据源（8 个）**：GitHub / Zotero / Notion 未完成任务 / Notion 最近编辑 / 日历（今日）/ Claude Code 本地 transcripts / ChatGPT 手动导出 / claude.ai 手动导出。
-- **每日报告逻辑**：回顾**昨天**，规划**今天**（2026-04-22 起从 "规划明天" 切换过来）。
+[![English](https://img.shields.io/badge/lang-English-blue.svg)](README.md)
+[![中文](https://img.shields.io/badge/lang-中文-red.svg)](README.zh.md)
+![Python](https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4.svg?logo=windows&logoColor=white)
+![Claude Agent SDK](https://img.shields.io/badge/built%20on-Claude%20Agent%20SDK-D97757.svg)
+
+</div>
+
+---
+
+Windows 桌面宠物。开机自启动，坐在透明无边框窗口里始终置顶；每天到点（默认 08:00）在气泡里说一句 *"你昨天做了什么 + 今天要做什么"*，点一下摸摸它，双击打开对话窗继续聊。
+
+| | |
+|---|---|
+| **输出** | 本地 `logs\YYYY-MM-DD.md` · Notion 日志库 · 气泡 TL;DR。邮件默认关闭。 |
+| **数据源** | GitHub · Zotero · Notion 未完成任务 · Notion 最近编辑 · 日历（今日）· Claude Code 本地 transcripts · ChatGPT 手动导出 · claude.ai 手动导出。 |
+| **报告范围** | 回顾**昨天**，规划**今天**。 |
+| **双语** | 界面 / prompt / 生成的日报都跟着 `PET_LANGUAGE=zh\|en` 切换。 |
 
 ---
 
@@ -37,7 +56,7 @@ npm install -g @anthropic-ai/claude-code
 | 变量 | 获取位置 |
 |---|---|
 | `ANTHROPIC_API_KEY` | <https://console.anthropic.com/settings/keys>（或者用下面的代理方案） |
-| `ANTHROPIC_BASE_URL` + `ANTHROPIC_AUTH_TOKEN` | 可选。用代理 / OpenRouter / 自建网关时填。**只写 host 根**（如 `https://yunwu.ai`），不要带 `/v1` —— CLI 自己会拼 `/v1/messages`，多写一层会 404 且提示为 "model not found"。|
+| `ANTHROPIC_BASE_URL` + `ANTHROPIC_AUTH_TOKEN` | 可选。用代理 / OpenRouter / 自建网关时填。**只写 host 根**（如 `https://openrouter.ai/api`），不要带 `/v1` —— CLI 自己会拼 `/v1/messages`，多写一层会 404 且提示为 "model not found"。|
 | `GITHUB_TOKEN` | <https://github.com/settings/tokens> → classic，scopes: `repo`, `read:user` |
 | `ZOTERO_USER_ID` + `ZOTERO_API_KEY` | <https://www.zotero.org/settings/keys> |
 | `NOTION_TOKEN` | <https://www.notion.so/profile/integrations> 新建 internal integration |
