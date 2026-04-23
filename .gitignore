@@ -1,0 +1,45 @@
+# --- Secrets ---
+# Covers .env, .env.bak, .env.local, .env.<user>, etc. The .example file is whitelisted below.
+.env
+.env.*
+!.env.example
+token.json
+google_client_secret.json
+*.pem
+*.key
+
+# --- Python ---
+.venv/
+.conda/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Runtime data / user-local state ---
+state.json
+logs/
+!logs/.gitkeep
+data/chatgpt/*.json
+data/claude_ai/*.json
+!data/chatgpt/.gitkeep
+!data/claude_ai/.gitkeep
+
+# --- Editor / OS junk ---
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Claude Code / agent workspace ---
+.claude/
+CLAUDE.md
